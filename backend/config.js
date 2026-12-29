@@ -1,10 +1,7 @@
-export const PORT = 5555;
-export const mongoDBURL =
-  "mongodb+srv://root:" +
-  encodeURIComponent("rV0DzaM4JoY4iEC5") +
-  "@book-store.80gvvhu.mongodb.net/books-collection?retryWrites=true&w=majority";
+export const PORT = Number(process.env.PORT) || 5555;
 
-//export const mongoDBURL =
-//" mongodb+srv://root:rV0DzaM4JoY4iEC5@book-store.80gvvhu.mongodb.net/books-collection?retryWrites=true&w=majority";
+export const mongoDBURL = process.env.MONGODB_URL;
 
-// rV0DzaM4JoY4iEC5
+if (!mongoDBURL) {
+  throw new Error("MONGODB_URL environment variable is required");
+}
